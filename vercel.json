@@ -1,0 +1,12 @@
+{
+  "redirects": [
+    { "source": "/about-us", "destination": "/#about-us", "permanent": true },
+    { "source": "/about-us/", "destination": "/#about-us", "permanent": true },
+    { "source": "/contact-us", "destination": "/#contact-us", "permanent": true },
+    { "source": "/contact-us/", "destination": "/#contact-us", "permanent": true },
+    { "source": "/gallery", "destination": "/", "permanent": true },
+    { "source": "/gallery/", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true }
+  ]
+}

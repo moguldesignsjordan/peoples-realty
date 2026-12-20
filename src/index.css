@@ -1,3 +1,109 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Spacing in plain pixels so measured values from the old site map 1:1 (p-5 = 20px) */
+  --spacing: 4px;
+
+  /* Elementor "desktop" starts at 1025px, one pixel above Tailwind's default lg.
+     Every breakpoint is in px so Tailwind sorts the variants in the right order. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --color-brand-red: #b90000;
+  --color-accent-sky: #a4edff;
+  --color-body: #334155;
+  --color-heading: #1e293b;
+  --color-muted: #929292;
+  --color-divider: #acb3c3;
+  --color-rule: #1a1a1a;
+  --color-field-line: #4d4d4d;
+  --color-field-text: #373a3c;
+  --color-field-placeholder: #9ca3af;
+  --color-counter-plus: #333333;
+  --color-menu-icon: #060303;
+  --color-scroll-blue: #046bd2;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu,
+    Cantarell, "Helvetica Neue", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-play: "Play", sans-serif;
+  --font-urbanist: "Urbanist", sans-serif;
+  --font-helvetica: Helvetica, Arial, sans-serif;
+
+  --animate-fade-in: fade-in 1.25s both;
+  --animate-fade-in-slow: fade-in 2s both;
+  --animate-fade-in-left: fade-in-left 1.25s both;
+  --animate-fade-in-right: fade-in-right 1.25s both;
+  --animate-fade-in-up: fade-in-up 1.25s both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-left {
+    from {
+      opacity: 0;
+      transform: translate3d(-100%, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-in-right {
+    from {
+      opacity: 0;
+      transform: translate3d(100%, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Same root scale as the old Astra theme: 91.2% up to tablet, 100% on desktop */
+html {
+  font-size: 91.2%;
+}
+
+@media (min-width: 922px) {
+  html {
+    font-size: 100%;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  color: var(--color-body);
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-fade-in"] {
+    animation: none;
+  }
+}
